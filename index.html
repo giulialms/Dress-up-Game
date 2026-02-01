@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dress Up Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Dress Up Game</h1>
+
+<div id="game">
+
+  <!-- STAGE -->
+  <div id="stage">
+    <img id="background" src="assets/background/background.png">
+
+    <div id="character">
+      <img id="body" src="assets/sprite/sprite_base.png">
+      <img id="top">
+      <img id="bottom">
+      <div id="accessories1" class="accessories"></div>
+      <img id="shoes">
+      <img id="hair">
+      <div id="accessories2" class="accessories"></div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div id="controls">
+
+    <!-- CATEGORY TABS -->
+    <div id="category-tabs">
+	<button class="tab active" data-panel="hair-panel" onclick="showPanel('hair-panel')">Hair</button>
+	<button class="tab" data-panel="top-panel" onclick="showPanel('top-panel')">Top</button>
+	<button class="tab" data-panel="bottom-panel" onclick="showPanel('bottom-panel')">Bottom</button>
+	<button class="tab" data-panel="accessories1-panel" onclick="showPanel('accessories1-panel')">Accessory 1</button>
+	<button class="tab" data-panel="accessories2-panel" onclick="showPanel('accessories2-panel')">Accessory 2</button>
+	<button class="tab" data-panel="shoes-panel" onclick="showPanel('shoes-panel')">Shoes</button>
+	</div>
+
+
+    <!-- PANELS -->
+<div class="panels">
+
+  <div id="hair-panel" class="panel active">
+    <button onclick="setItem('hair', 'bangs.png')">
+      <img src="assets/hair/bangs.png" alt="Bangs">
+    </button>
+    <button onclick="setItem('hair', 'curls.png')">
+      <img src="assets/hair/curls.png" alt="Curls">
+    </button>
+    <button onclick="setItem('hair', 'braids.png')">
+      <img src="assets/hair/braids.png" alt="Braids">
+    </button>
+    <button onclick="setItem('hair', 'pixie.png')">
+      <img src="assets/hair/pixie.png" alt="Pixie">
+    </button>
+    <button onclick="removeItem('hair')">No Hair</button>
+  </div>
+
+  <div id="top-panel" class="panel">
+    <button onclick="setItem('top', 'lace_top.png')">
+      <img src="assets/top/lace_top.png" alt="Lace Top">
+    </button>
+    <button onclick="setItem('top', 'flowy_dress.png')">
+      <img src="assets/top/flowy_dress.png" alt="Flowy Dress">
+    </button>
+    <button onclick="setItem('top', 'butterfly_top.png')">
+      <img src="assets/top/butterfly_top.png" alt="Butterfly Top">
+    </button>
+    <button onclick="setItem('top', 'bandana_top.png')">
+      <img src="assets/top/bandana_top.png" alt="Bandana Top">
+    </button>
+    <button onclick="removeItem('top')">No Top</button>
+  </div>
+
+  <div id="bottom-panel" class="panel">
+    <button onclick="setItem('bottom', 'Jelly_skirt.png')">
+      <img src="assets/bottom/Jelly_skirt.png" alt="Jelly Skirt">
+    </button>
+    <button onclick="setItem('bottom', 'sequin_skirt.png')">
+      <img src="assets/bottom/sequin_skirt.png" alt="Sequin Skirt">
+    </button>
+    <button onclick="removeItem('bottom')">No Skirt</button>
+  </div>
+
+  <div id="accessories1-panel" class="panel">
+    <button onclick="toggleAccessory('accessories1', 'starfish_necklace.png')">
+      <img src="assets/accessories1/starfish_necklace.png" alt="Starfish Necklace">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'gold_necklace.png')">
+      <img src="assets/accessories1/gold_necklace.png" alt="Gold Necklace">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'crystal_necklace.png')">
+      <img src="assets/accessories1/crystal_necklace.png" alt="Crystal Necklace">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'starfish_earrings.png')">
+      <img src="assets/accessories1/starfish_earrings.png" alt="Starfish Earrings">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'crystal_earrings.png')">
+      <img src="assets/accessories1/crystal_earrings.png" alt="Crystal Earrings">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'hoops.png')">
+      <img src="assets/accessories1/hoops.png" alt="Hoops">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'wings.png')">
+      <img src="assets/accessories1/wings.png" alt="Wings">
+    </button>
+    <button onclick="toggleAccessory('accessories1', 'arm_jewelry.png')">
+      <img src="assets/accessories1/arm_jewelry.png" alt="Arm Jewelry">
+    </button>
+    <button onclick="clearAccessories('accessories1')">Clear</button>
+  </div>
+
+  <div id="accessories2-panel" class="panel">
+    <button onclick="toggleAccessory('accessories2', 'seashell_purse.png')">
+      <img src="assets/accessories2/seashell_purse.png" alt="Seashell Purse">
+    </button>
+    <button onclick="toggleAccessory('accessories2', 'flower_purse.png')">
+      <img src="assets/accessories2/flower_purse.png" alt="Flower Purse">
+    </button>
+    <button onclick="toggleAccessory('accessories2', 'hair_flower.png')">
+      <img src="assets/accessories2/hair_flower.png" alt="Hair Flower">
+    </button>
+    <button onclick="clearAccessories('accessories2')">Clear</button>
+  </div>
+
+  <div id="shoes-panel" class="panel">
+    <button onclick="setItem('shoes', 'fairy_shoes.png')">
+      <img src="assets/shoes/fairy_shoes.png" alt="Fairy Shoes">
+    </button>
+    <button onclick="setItem('shoes', 'rose_slippers.png')">
+      <img src="assets/shoes/rose_slippers.png" alt="Rose Slippers">
+    </button>
+    <button onclick="setItem('shoes', 'butterfly_slippers.png')">
+      <img src="assets/shoes/butterfly_slippers.png" alt="Butterfly Slippers">
+    </button>
+    <button onclick="removeItem('shoes')">No Shoes</button>
+  </div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
